@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+<meta name="theme-color" content="#0E1526" />
+<title> My Dew Sleep Tracker 🌙</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAyMDAgMjAwJz4KPGRlZnM+CjxyYWRpYWxHcmFkaWVudCBpZD0nZycgY3g9JzUwJScgY3k9JzM1JScgcj0nNzUlJz4KPHN0b3Agb2Zmc2V0PScwJScgc3RvcC1jb2xvcj0nIzI0MzI1OCcvPgo8c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyMwRTE1MjYnLz4KPC9yYWRpYWxHcmFkaWVudD4KPC9kZWZzPgo8cmVjdCB3aWR0aD0nMjAwJyBoZWlnaHQ9JzIwMCcgcng9JzQ0JyBmaWxsPSd1cmwoI2cpJy8+Cjx0ZXh0IHg9JzEwMCcgeT0nMTE4JyBmb250LXNpemU9JzEwOCcgdGV4dC1hbmNob3I9J21pZGRsZScgZG9taW5hbnQtYmFzZWxpbmU9J21pZGRsZSc+JiMxMjc3NjU7PC90ZXh0Pgo8L3N2Zz4=" type="image/svg+xml">
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAyMDAgMjAwJz4KPGRlZnM+CjxyYWRpYWxHcmFkaWVudCBpZD0nZycgY3g9JzUwJScgY3k9JzM1JScgcj0nNzUlJz4KPHN0b3Agb2Zmc2V0PScwJScgc3RvcC1jb2xvcj0nIzI0MzI1OCcvPgo8c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyMwRTE1MjYnLz4KPC9yYWRpYWxHcmFkaWVudD4KPC9kZWZzPgo8cmVjdCB3aWR0aD0nMjAwJyBoZWlnaHQ9JzIwMCcgcng9JzQ0JyBmaWxsPSd1cmwoI2cpJy8+Cjx0ZXh0IHg9JzEwMCcgeT0nMTE4JyBmb250LXNpemU9JzEwOCcgdGV4dC1hbmNob3I9J21pZGRsZScgZG9taW5hbnQtYmFzZWxpbmU9J21pZGRsZSc+JiMxMjc3NjU7PC90ZXh0Pgo8L3N2Zz4=">
+<link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjogItio2KfYtNqv2KfZhyDYrtmI2KfYqCDYtNio2YbZhSIsICJzaG9ydF9uYW1lIjogItiu2YjYp9ioINi02KjZhtmFIiwgInN0YXJ0X3VybCI6ICIuIiwgImRpc3BsYXkiOiAic3RhbmRhbG9uZSIsICJiYWNrZ3JvdW5kX2NvbG9yIjogIiMwRTE1MjYiLCAidGhlbWVfY29sb3IiOiAiIzBFMTUyNiIsICJpY29ucyI6IFt7InNyYyI6ICJkYXRhOmltYWdlL3N2Zyt4bWw7YmFzZTY0LFBITjJaeUI0Yld4dWN6MG5hSFIwY0RvdkwzZDNkeTUzTXk1dmNtY3ZNakF3TUM5emRtY25JSFpwWlhkQ2IzZzlKekFnTUNBeU1EQWdNakF3Sno0S1BHUmxabk0rQ2p4eVlXUnBZV3hIY21Ga2FXVnVkQ0JwWkQwblp5Y2dZM2c5SnpVd0pTY2dZM2s5SnpNMUpTY2djajBuTnpVbEp6NEtQSE4wYjNBZ2IyWm1jMlYwUFNjd0pTY2djM1J2Y0MxamIyeHZjajBuSXpJME16STFPQ2N2UGdvOGMzUnZjQ0J2Wm1aelpYUTlKekV3TUNVbklITjBiM0F0WTI5c2IzSTlKeU13UlRFMU1qWW5MejRLUEM5eVlXUnBZV3hIY21Ga2FXVnVkRDRLUEM5a1pXWnpQZ284Y21WamRDQjNhV1IwYUQwbk1qQXdKeUJvWldsbmFIUTlKekl3TUNjZ2NuZzlKelEwSnlCbWFXeHNQU2QxY213b0kyY3BKeTgrQ2p4MFpYaDBJSGc5SnpFd01DY2dlVDBuTVRFNEp5Qm1iMjUwTFhOcGVtVTlKekV3T0NjZ2RHVjRkQzFoYm1Ob2IzSTlKMjFwWkdSc1pTY2daRzl0YVc1aGJuUXRZbUZ6Wld4cGJtVTlKMjFwWkdSc1pTYytKaU14TWpjM05qVTdQQzkwWlhoMFBnbzhMM04yWno0PSIsICJzaXplcyI6ICIxOTJ4MTkyIiwgInR5cGUiOiAiaW1hZ2Uvc3ZnK3htbCJ9LCB7InNyYyI6ICJkYXRhOmltYWdlL3N2Zyt4bWw7YmFzZTY0LFBITjJaeUI0Yld4dWN6MG5hSFIwY0RvdkwzZDNkeTUzTXk1dmNtY3ZNakF3TUM5emRtY25JSFpwWlhkQ2IzZzlKekFnTUNBeU1EQWdNakF3Sno0S1BHUmxabk0rQ2p4eVlXUnBZV3hIY21Ga2FXVnVkQ0JwWkQwblp5Y2dZM2c5SnpVd0pTY2dZM2s5SnpNMUpTY2djajBuTnpVbEp6NEtQSE4wYjNBZ2IyWm1jMlYwUFNjd0pTY2djM1J2Y0MxamIyeHZjajBuSXpJME16STFPQ2N2UGdvOGMzUnZjQ0J2Wm1aelpYUTlKekV3TUNVbklITjBiM0F0WTI5c2IzSTlKeU13UlRFMU1qWW5MejRLUEM5eVlXUnBZV3hIY21Ga2FXVnVkRDRLUEM5a1pXWnpQZ284Y21WamRDQjNhV1IwYUQwbk1qQXdKeUJvWldsbmFIUTlKekl3TUNjZ2NuZzlKelEwSnlCbWFXeHNQU2QxY213b0kyY3BKeTgrQ2p4MFpYaDBJSGc5SnpFd01DY2dlVDBuTVRFNEp5Qm1iMjUwTFhOcGVtVTlKekV3T0NjZ2RHVjRkQzFoYm1Ob2IzSTlKMjFwWkdSc1pTY2daRzl0YVc1aGJuUXRZbUZ6Wld4cGJtVTlKMjFwWkdSc1pTYytKaU14TWpjM05qVTdQQzkwWlhoMFBnbzhMM04yWno0PSIsICJzaXplcyI6ICI1MTJ4NTEyIiwgInR5cGUiOiAiaW1hZ2Uvc3ZnK3htbCJ9XX0=">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Vazirmatn', 'Tahoma', sans-serif; }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-thumb { background: #2C3A5E; border-radius: 10px; }
+  button { font-family: inherit; cursor: pointer; }
+  select, input { font-family: inherit; }
+  @keyframes pop { 0% { transform: scale(0.8); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+  @keyframes floaty { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7/babel.min.js"></script>
+
+<script type="text/babel" data-presets="react">
+const { useState, useEffect, useCallback, useMemo } = React;
+
+/* ---------------- رنگ‌بندی ---------------- */
+const PALETTE = {
+  bg: "#0E1526",
+  bgSoft: "#161F36",
+  card: "#1C2745",
+  cardBorder: "#2C3A5E",
+  gold: "#E8B86D",
+  goldSoft: "#5A4A2E",
+  dew: "#7FB8D9",
+  lavender: "#A78BFA",
+  cream: "#F2ECE0",
+  creamDim: "#B9B2A4",
+  rose: "#E8927C",
+  heartBlue: "#6FA8D9",
+};
+
+const SLEEP_OPTIONS = [
+  { id: "before12", label: "قبل از ۱۲", coins: 50, msg: "به‌به! آفرین به خانوم خوشگله‌ی من، امشب واقعاً عالی خوابیدی 🌙✨💖👏", tone: "gold" },
+  { id: "12to1", label: "۱۲ تا ۱", coins: 25, msg: "به‌به آفرین آفرین! خیلی خوب بود 😍🌟💫", tone: "gold" },
+  { id: "1to2", label: "۱ تا ۲", coins: 10, msg: "خوبه، همینطوری ادامه بده 👍😊🌿", tone: "dew" },
+  { id: "2to3", label: "۲ تا ۳", coins: 5, msg: "بد نیست، جا برای بهتر شدن هست 🙂🌤️", tone: "dew" },
+  { id: "3to5", label: "۳ تا ۵", coins: 0, msg: "خیلی زود خوابیدی؟! سکه نداریم، برو دیروز بیا 😅🕐💤", tone: "rose" },
+];
+
+const BASE_TIERS = [
+  { threshold: 110, name: "🎁 سورپرایز کوچولو از طرف شهراد" },
+  { threshold: 250, name: "💑 قرار ویژه‌ی دو نفره" },
+  { threshold: 450, name: "🎀 هدیه‌ی دلخواه شبنم" },
+  { threshold: 700, name: "🌸 یک روز کامل به انتخاب شبنم" },
+  { threshold: 1000, name: "✈️ یک هدیه‌ی بزرگ یا یه سفر کوتاه" },
+];
+
+/* ---------------- تبدیل تاریخ شمسی <-> میلادی ---------------- */
+function div(a, b) { return Math.trunc(a / b); }
+function mod(a, b) { return a - Math.floor(a / b) * b; }
+
+function g2d(gy, gm, gd) {
+  let d = div((gy + div(gm - 8, 6) + 100100) * 1461, 4)
+    + div(153 * mod(gm + 9, 12) + 2, 5)
+    + gd - 34840408;
+  d = d - div(div(gy + 100100 + div(gm - 8, 6), 100) * 3, 4) + 752;
+  return d;
+}
+function d2g(jdn) {
+  let j = 4 * jdn + 139361631;
+  j = j + div(div(4 * jdn + 183187720, 146097) * 3, 4) * 4 - 3908;
+  const i = div(mod(j, 1461), 4) * 5 + 308;
+  const gd = div(mod(i, 153), 5) + 1;
+  const gm = mod(div(i, 153), 12) + 1;
+  const gy = div(j, 1461) - 100100 + div(8 - gm, 6);
+  return [gy, gm, gd];
+}
+function jalCal(jy) {
+  const breaks = [-61, 9, 38, 199, 426, 686, 756, 818, 1111, 1181, 1210, 1635, 2060, 2097, 2192, 2262, 2324, 2394, 2456, 3178];
+  const bl = breaks.length;
+  const gy = jy + 621;
+  let leapJ = -14, jp = breaks[0], jump = 0;
+  for (let i = 1; i < bl; i++) {
+    const jm = breaks[i];
+    jump = jm - jp;
+    if (jy < jm) break;
+    leapJ = leapJ + div(jump, 33) * 8 + div(mod(jump, 33), 4);
+    jp = jm;
+  }
+  let n = jy - jp;
+  leapJ = leapJ + div(n, 33) * 8 + div(mod(n, 33) + 3, 4);
+  if (mod(jump, 33) === 4 && jump - n === 4) leapJ += 1;
+  const leapG = div(gy, 4) - div((div(gy, 100) + 1) * 3, 4) - 150;
+  const march = 20 + leapJ - leapG;
+  if (jump - n < 6) n = n - jump + div(jump + 4, 33) * 33;
+  let leap = mod(mod(n + 1, 33) - 1, 4);
+  if (leap === -1) leap = 4;
+  return { leap, gy, march };
+}
+function j2d(jy, jm, jd) {
+  const r = jalCal(jy);
+  return g2d(r.gy, 3, r.march) + (jm - 1) * 31 - div(jm, 7) * (jm - 7) + jd - 1;
+}
+function d2j(jdn) {
+  const gy = d2g(jdn)[0];
+  let jy = gy - 621;
+  const r = jalCal(jy);
+  const jdn1f = g2d(gy, 3, r.march);
+  let k = jdn - jdn1f, jm, jd;
+  if (k >= 0) {
+    if (k <= 185) { jm = 1 + div(k, 31); jd = mod(k, 31) + 1; return [jy, jm, jd]; }
+    k -= 186;
+  } else {
+    jy -= 1; k += 179;
+    if (r.leap === 1) k += 1;
+  }
+  jm = 7 + div(k, 30);
+  jd = mod(k, 30) + 1;
+  return [jy, jm, jd];
+}
+function toJalaali(gy, gm, gd) { return d2j(g2d(gy, gm, gd)); }
+function toGregorian(jy, jm, jd) { return d2g(j2d(jy, jm, jd)); }
+function isLeapJalaaliYear(jy) { return jalCal(jy).leap === 0; }
+function jalaaliMonthLength(jy, jm) {
+  if (jm <= 6) return 31;
+  if (jm <= 11) return 30;
+  return isLeapJalaaliYear(jy) ? 30 : 29;
+}
+const PERSIAN_MONTHS = ["فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"];
+const PERSIAN_DIGITS = ["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"];
+function toPersianDigits(n) { return String(n).replace(/[0-9]/g, (d) => PERSIAN_DIGITS[d]); }
+
+function todayISO() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+}
+function isoToJalali(iso) {
+  const [gy, gm, gd] = iso.split("-").map(Number);
+  return toJalaali(gy, gm, gd);
+}
+function jalaliToISO(jy, jm, jd) {
+  const [gy, gm, gd] = toGregorian(jy, jm, jd);
+  return `${gy}-${String(gm).padStart(2,"0")}-${String(gd).padStart(2,"0")}`;
+}
+function faDateFromISO(iso) {
+  const [jy, jm, jd] = isoToJalali(iso);
+  return `${toPersianDigits(jd)} ${PERSIAN_MONTHS[jm-1]} ${toPersianDigits(jy)}`;
+}
+
+/* ---------------- ذخیره‌سازی محلی (روی همین گوشی) ---------------- */
+const storage = {
+  get(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch { return fallback; }
+  },
+  set(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); return true; }
+    catch { return false; }
+  },
+};
+
+function extendTiers(count) {
+  const tiers = [...BASE_TIERS];
+  let last = BASE_TIERS[BASE_TIERS.length - 1].threshold;
+  let i = tiers.length;
+  while (tiers.length < count) {
+    last += 400; i += 1;
+    tiers.push({ threshold: last, name: `🎉 جایزه‌ی ویژه‌ی شماره ${toPersianDigits(i)} (توافقی 💬)` });
+  }
+  return tiers;
+}
+
+function SleepClub() {
+  const [entries, setEntries] = useState(() => storage.get("sleepclub_entries", []));
+  const [bonuses, setBonuses] = useState(() => storage.get("sleepclub_bonuses", []));
+  const [redemptions, setRedemptions] = useState(() => storage.get("sleepclub_redemptions", []));
+  const [rewardNames, setRewardNames] = useState(() => storage.get("sleepclub_rewardNames", {}));
+
+  const todayJ = useMemo(() => toJalaali(...todayISO().split("-").map(Number)), []);
+  const minISO = useMemo(() => {
+    const [gy, gm, gd] = toGregorian(1405, 1, 1);
+    return `${gy}-${String(gm).padStart(2, "0")}-${String(gd).padStart(2, "0")}`;
+  }, []);
+  const [selectedDate, setSelectedDate] = useState(todayISO());
+
+  const [selectedOption, setSelectedOption] = useState(null);
+  const [resultMsg, setResultMsg] = useState(null);
+  const [editingTier, setEditingTier] = useState(null);
+  const [editValue, setEditValue] = useState("");
+  const [saveError, setSaveError] = useState(false);
+  const [shahradRevealed, setShahradRevealed] = useState(false);
+  const [redeemMsg, setRedeemMsg] = useState(null);
+  const [bonusMsg, setBonusMsg] = useState(null);
+
+  const selectedISO = selectedDate;
+
+  const persistAll = (nextEntries, nextBonuses, nextRedemptions) => {
+    const okE = storage.set("sleepclub_entries", nextEntries);
+    const okB = storage.set("sleepclub_bonuses", nextBonuses);
+    const okR = storage.set("sleepclub_redemptions", nextRedemptions);
+    if (!okE || !okB || !okR) setSaveError(true);
+  };
+
+  const saveRewardNames = (next) => {
+    setRewardNames(next);
+    storage.set("sleepclub_rewardNames", next);
+  };
+
+  const handleLog = () => {
+    if (!selectedOption) return;
+    const opt = SLEEP_OPTIONS.find((o) => o.id === selectedOption);
+    const next = entries.filter((e) => e.date !== selectedISO);
+    next.push({ date: selectedISO, optionId: opt.id, coins: opt.coins });
+    next.sort((a, b) => (a.date < b.date ? 1 : -1));
+    setEntries(next);
+    persistAll(next, bonuses, redemptions);
+    setResultMsg({ text: opt.msg, coins: opt.coins, tone: opt.tone });
+  };
+
+  const handleDeleteEntry = (date) => {
+    const next = entries.filter((e) => e.date !== date);
+    setEntries(next);
+    persistAll(next, bonuses, redemptions);
+  };
+
+  const handleDeleteBonus = (id) => {
+    const next = bonuses.filter((b) => b.id !== id);
+    setBonuses(next);
+    persistAll(entries, next, redemptions);
+  };
+
+  const handleShahradBonus = () => {
+    const bonus = { id: Date.now(), ts: Date.now(), coins: 100, label: "افکت شهراد 💙" };
+    const next = [...bonuses, bonus];
+    setBonuses(next);
+    persistAll(entries, next, redemptions);
+    setBonusMsg("۱۰۰ سکه از طرف شهراد اضافه شد! 🎉💙🌙");
+  };
+
+  const rawTotal = entries.reduce((s, e) => s + e.coins, 0) + bonuses.reduce((s, b) => s + b.coins, 0);
+  const redeemedOffset = redemptions.reduce((s, r) => s + r.offsetAmount, 0);
+  const totalCoins = Math.max(0, rawTotal - redeemedOffset);
+
+  const tiersNeeded = (() => {
+    let n = BASE_TIERS.length;
+    while (n * 400 < totalCoins) n += 1;
+    return Math.max(n, 6);
+  })();
+  const tiers = extendTiers(tiersNeeded).map((t, i) => ({
+    ...t,
+    name: rewardNames[i] !== undefined ? rewardNames[i] : t.name,
+  }));
+
+  let currentTierIndex = tiers.findIndex((t) => totalCoins < t.threshold);
+  if (currentTierIndex === -1) currentTierIndex = tiers.length - 1;
+  const currentTier = tiers[currentTierIndex];
+  const prevThreshold = currentTierIndex === 0 ? 0 : tiers[currentTierIndex - 1].threshold;
+  const span = currentTier.threshold - prevThreshold;
+  const progressInTier = Math.min(1, Math.max(0, (totalCoins - prevThreshold) / span));
+  const pct = Math.round(progressInTier * 100);
+
+  const radius = 54;
+  const circumference = 2 * Math.PI * radius;
+  const dashOffset = circumference * (1 - progressInTier);
+
+  const handleRedeemTier = (tier) => {
+    const next = [...redemptions, { id: Date.now(), ts: Date.now(), offsetAmount: tier.threshold, rewardName: tier.name }];
+    setRedemptions(next);
+    persistAll(entries, bonuses, next);
+    setRedeemMsg(tier.name);
+  };
+
+  const history = useMemo(() => {
+    const items = [
+      ...entries.map((e) => ({ kind: "sleep", key: "s-" + e.date, ts: new Date(e.date).getTime(), ...e })),
+      ...bonuses.map((b) => ({ kind: "bonus", key: "b-" + b.id, ts: b.ts, ...b })),
+    ];
+    items.sort((a, b) => b.ts - a.ts);
+    return items;
+  }, [entries, bonuses]);
+
+  return (
+    <div
+      dir="rtl"
+      style={{
+        background: `radial-gradient(ellipse at 50% -10%, ${PALETTE.bgSoft} 0%, ${PALETTE.bg} 55%)`,
+        minHeight: "100vh",
+        color: PALETTE.cream,
+        width: "100%",
+        display: "flex",
+        justifyContent: "center",
+        paddingLeft: 20,
+        paddingRight: 20,
+        paddingTop: 32,
+        paddingBottom: 40,
+      }}
+    >
+      <div style={{ width: "100%", maxWidth: 420 }}>
+        {/* Header */}
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 4 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            <span style={{ fontSize: 22, animation: "floaty 3s ease-in-out infinite" }}>🌙</span>
+            <h1 style={{ fontSize: 21, fontWeight: 800, color: PALETTE.cream, margin: 0 }}>
+              سلام خانوم خوشگله 🥰💕
+            </h1>
+          </div>
+          <div style={{ fontSize: 11, color: PALETTE.dew, display: "flex", alignItems: "center", gap: 4, whiteSpace: "nowrap" }}>
+            Made with love <span style={{ color: PALETTE.heartBlue }}>💙</span>
+          </div>
+        </div>
+
+        {saveError && (
+          <div style={{ fontSize: 12, borderRadius: 12, padding: "8px 12px", marginBottom: 16, background: "#3A2230", color: PALETTE.rose, border: `1px solid ${PALETTE.rose}` }}>
+            ذخیره‌سازی موقتاً با مشکل مواجه شد. دوباره امتحان کن. ⚠️
+          </div>
+        )}
+
+        {/* Log card */}
+        <div style={{ borderRadius: 20, padding: 16, marginBottom: 20, background: PALETTE.card, border: `1px solid ${PALETTE.cardBorder}`, marginTop: 20 }}>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 10 }}>
+            <span style={{ fontSize: 14, color: PALETTE.creamDim }}>📅 تاریخ خواب</span>
+            <input
+              type="date"
+              value={selectedDate}
+              min={minISO}
+              max={todayISO()}
+              onChange={(e) => setSelectedDate(e.target.value)}
+              style={{ fontSize: 13, borderRadius: 10, padding: "8px 10px", background: PALETTE.bgSoft, color: PALETTE.cream, border: `1px solid ${PALETTE.cardBorder}` }}
+            />
+          </div>
+          <p style={{ fontSize: 11, color: PALETTE.creamDim, marginTop: -6, marginBottom: 14 }}>
+            📆 معادل شمسی: {faDateFromISO(selectedDate)}
+          </p>
+
+          <p style={{ fontSize: 14, marginBottom: 8, color: PALETTE.creamDim }}>دیشب بین چه ساعتی خوابیدی؟ 😴</p>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginBottom: 12 }}>
+            {SLEEP_OPTIONS.map((opt) => {
+              const active = selectedOption === opt.id;
+              const toneColor = opt.tone === "gold" ? PALETTE.gold : opt.tone === "dew" ? PALETTE.dew : PALETTE.rose;
+              return (
+                <button
+                  key={opt.id}
+                  onClick={() => { setSelectedOption(opt.id); setResultMsg(null); }}
+                  style={{
+                    borderRadius: 14, padding: "8px 12px", fontSize: 13, textAlign: "right",
+                    background: active ? toneColor : PALETTE.bgSoft,
+                    color: active ? PALETTE.bg : PALETTE.cream,
+                    border: `1px solid ${active ? toneColor : PALETTE.cardBorder}`,
+                    fontWeight: active ? 700 : 400,
+                  }}
+                >
+                  <div>{opt.label}</div>
+                  <div style={{ display: "flex", alignItems: "center", gap: 4, fontSize: 11, opacity: 0.85, marginTop: 2 }}>
+                    🪙 {toPersianDigits(opt.coins)} سکه
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+          <button
+            onClick={handleLog}
+            disabled={!selectedOption}
+            style={{
+              width: "100%", borderRadius: 14, padding: "10px 0", fontSize: 14, fontWeight: 700,
+              background: selectedOption ? PALETTE.gold : PALETTE.cardBorder,
+              color: selectedOption ? PALETTE.bg : PALETTE.creamDim,
+              cursor: selectedOption ? "pointer" : "not-allowed",
+              border: "none",
+            }}
+          >
+            ✅ ثبت خواب
+          </button>
+
+          {resultMsg && (
+            <div style={{
+              marginTop: 12, borderRadius: 14, padding: "10px 12px", fontSize: 14, display: "flex", alignItems: "center", gap: 8,
+              background: PALETTE.bgSoft, border: `1px solid ${resultMsg.tone === "gold" ? PALETTE.gold : resultMsg.tone === "dew" ? PALETTE.dew : PALETTE.rose}`,
+              animation: "pop 0.25s ease",
+            }}>
+              <span style={{ fontSize: 18 }}>✨</span>
+              <span>{resultMsg.text}</span>
+            </div>
+          )}
+        </div>
+
+        {/* Rewards club */}
+        <div style={{ borderRadius: 20, padding: 20, marginBottom: 20, background: PALETTE.card, border: `1px solid ${PALETTE.cardBorder}` }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 16 }}>
+            <span style={{ fontSize: 18 }}>⭐</span>
+            <h2 style={{ fontWeight: 800, fontSize: 16, margin: 0 }}>باشگاه جوایز شهراد 🏆</h2>
+          </div>
+
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", marginBottom: 16 }}>
+            <div style={{ position: "relative", width: 140, height: 140 }}>
+              <svg width="140" height="140" viewBox="0 0 140 140">
+                <circle cx="70" cy="70" r={radius} fill="none" stroke={PALETTE.bgSoft} strokeWidth="10" />
+                <circle
+                  cx="70" cy="70" r={radius} fill="none" stroke={PALETTE.gold} strokeWidth="10"
+                  strokeLinecap="round" strokeDasharray={circumference} strokeDashoffset={dashOffset}
+                  transform="rotate(-90 70 70)" style={{ transition: "stroke-dashoffset 0.6s ease" }}
+                />
+              </svg>
+              <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
+                <span style={{ fontSize: 24 }}>🌙</span>
+                <span style={{ fontSize: 18, fontWeight: 800, marginTop: 4 }}>{toPersianDigits(totalCoins)}</span>
+                <span style={{ fontSize: 11, color: PALETTE.creamDim }}>سکه 🪙</span>
+              </div>
+            </div>
+            <p style={{ fontSize: 13, marginTop: 10, textAlign: "center", color: PALETTE.creamDim }}>
+              {toPersianDigits(pct)}% تا جایزه‌ی بعدی ({toPersianDigits(currentTier.threshold)} سکه) 🎯
+            </p>
+
+            {redeemMsg && (
+              <div style={{
+                marginTop: 12, width: "100%", borderRadius: 16, padding: "16px 14px", textAlign: "center",
+                background: `linear-gradient(135deg, ${PALETTE.goldSoft}, ${PALETTE.card})`, border: `1px solid ${PALETTE.gold}`,
+                animation: "pop 0.3s ease",
+              }}>
+                <div style={{ fontSize: 26, marginBottom: 6 }}>🎉🎊🥳</div>
+                <div style={{ fontSize: 14, fontWeight: 700, marginBottom: 4 }}>جایزه‌ت دریافت شد!</div>
+                <div style={{ fontSize: 13, color: PALETTE.creamDim, marginBottom: 8 }}>{redeemMsg}</div>
+                <div style={{ fontSize: 12, color: PALETTE.dew }}>📸 یه اسکرین از همین پیام بگیر و برای شهراد بفرست 💙</div>
+              </div>
+            )}
+          </div>
+
+          <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+            {tiers.slice(0, 6).map((t, i) => {
+              const reached = totalCoins >= t.threshold;
+              const isEditing = editingTier === i;
+              return (
+                <div key={t.threshold} style={{
+                  display: "flex", alignItems: "center", gap: 8, borderRadius: 12, padding: "8px 12px",
+                  background: reached ? PALETTE.goldSoft : PALETTE.bgSoft,
+                  border: `1px solid ${reached ? PALETTE.gold : PALETTE.cardBorder}`,
+                }}>
+                  <div style={{ fontSize: 11, borderRadius: 999, padding: "2px 8px", flexShrink: 0, background: reached ? PALETTE.gold : PALETTE.cardBorder, color: reached ? PALETTE.bg : PALETTE.creamDim }}>
+                    {toPersianDigits(t.threshold)}
+                  </div>
+                  {isEditing ? (
+                    <input
+                      autoFocus value={editValue} onChange={(e) => setEditValue(e.target.value)}
+                      onBlur={() => { saveRewardNames({ ...rewardNames, [i]: editValue || t.name }); setEditingTier(null); }}
+                      onKeyDown={(e) => { if (e.key === "Enter") { saveRewardNames({ ...rewardNames, [i]: editValue || t.name }); setEditingTier(null); } }}
+                      style={{ flex: 1, fontSize: 13, borderRadius: 8, padding: "6px 8px", background: PALETTE.bg, color: PALETTE.cream, border: `1px solid ${PALETTE.cardBorder}` }}
+                    />
+                  ) : (
+                    <button
+                      onClick={() => { setEditingTier(i); setEditValue(t.name); }}
+                      style={{ flex: 1, fontSize: 13, textAlign: "right", background: "none", border: "none", padding: 0, color: reached ? PALETTE.cream : PALETTE.creamDim }}
+                      title="برای ویرایش جایزه کلیک کن"
+                    >
+                      {t.name}
+                    </button>
+                  )}
+                  {reached && (
+                    <button
+                      onClick={() => handleRedeemTier(t)}
+                      style={{
+                        fontSize: 11, fontWeight: 700, borderRadius: 999, padding: "5px 10px", flexShrink: 0,
+                        background: `linear-gradient(90deg, ${PALETTE.gold}, ${PALETTE.rose})`, color: PALETTE.bg, border: "none",
+                      }}
+                    >
+                      🎁 دریافت
+                    </button>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+          <p style={{ fontSize: 11, marginTop: 10, color: PALETTE.creamDim }}>
+            روی متن هر جایزه بزن تا با هم توافق کنید و تغییرش بدی ✍️ — هر جایزه‌ای که سکه‌ش کافی باشه، دکمه‌ی «دریافت» کنارش میاد و هر وقت خواستی می‌تونی جدا از بقیه بگیریش 🎁
+          </p>
+        </div>
+
+        {/* Shahrad Effect */}
+        <div style={{ borderRadius: 20, padding: 16, marginBottom: 20, background: PALETTE.card, border: `1px solid ${PALETTE.lavender}` }}>
+          <button
+            onClick={() => setShahradRevealed((v) => !v)}
+            style={{
+              width: "100%", borderRadius: 14, padding: "12px 0", fontSize: 14, fontWeight: 800,
+              background: `linear-gradient(90deg, ${PALETTE.lavender}, ${PALETTE.dew})`, color: PALETTE.bg, border: "none",
+            }}
+          >
+            💫 Shahrad Effect
+          </button>
+
+          {shahradRevealed && (
+            <div style={{ marginTop: 12, animation: "pop 0.25s ease" }}>
+              <div style={{ fontSize: 13, borderRadius: 14, padding: "12px 14px", background: PALETTE.bgSoft, border: `1px solid ${PALETTE.cardBorder}`, marginBottom: 10, lineHeight: 1.8 }}>
+                این آپشن رو من قراره در موقعیت‌های مختلف بهت بدم 😏💜<br />
+                ۱۰۰ امتیاز داره؛ یعنی معادل دو شب خواب قبل از ساعت ۱۲! 🌙🪙🪙
+              </div>
+              <button
+                onClick={handleShahradBonus}
+                style={{ width: "100%", borderRadius: 14, padding: "10px 0", fontSize: 13, fontWeight: 700, background: PALETTE.dew, color: PALETTE.bg, border: "none" }}
+              >
+                شهراد گفت الان می‌تونی این دکمه رو بزنی 💙
+              </button>
+              {bonusMsg && (
+                <div style={{ marginTop: 10, textAlign: "center", fontSize: 13, color: PALETTE.gold }}>{bonusMsg}</div>
+              )}
+            </div>
+          )}
+        </div>
+
+        {/* History */}
+        <div style={{ borderRadius: 20, padding: 16, background: PALETTE.card, border: `1px solid ${PALETTE.cardBorder}` }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 10 }}>
+            <span style={{ fontSize: 16 }}>💧</span>
+            <h2 style={{ fontWeight: 800, fontSize: 14, margin: 0 }}>تاریخچه 📜</h2>
+          </div>
+          {history.length === 0 ? (
+            <p style={{ fontSize: 13, color: PALETTE.creamDim }}>هنوز خوابی ثبت نشده. اولین شب رو ثبت کن! 🌙</p>
+          ) : (
+            <div style={{ display: "flex", flexDirection: "column", gap: 6, maxHeight: 260, overflowY: "auto" }}>
+              {history.map((item) => {
+                if (item.kind === "bonus") {
+                  return (
+                    <div key={item.key} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: 13, borderRadius: 10, padding: "8px 12px", background: PALETTE.bgSoft }}>
+                      <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                        <span>💙</span>
+                        <span>{item.label}</span>
+                      </div>
+                      <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                        <span style={{ display: "flex", alignItems: "center", gap: 4, color: PALETTE.gold }}>🪙 {toPersianDigits(item.coins)}</span>
+                        <button onClick={() => handleDeleteBonus(item.id)} style={{ background: "none", border: "none", color: PALETTE.rose, fontSize: 13 }}>🗑️</button>
+                      </div>
+                    </div>
+                  );
+                }
+                const opt = SLEEP_OPTIONS.find((o) => o.id === item.optionId);
+                return (
+                  <div key={item.key} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: 13, borderRadius: 10, padding: "8px 12px", background: PALETTE.bgSoft }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                      <span style={{ color: PALETTE.creamDim }}>{faDateFromISO(item.date)}</span>
+                      <span>{opt ? opt.label : ""}</span>
+                    </div>
+                    <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                      <span style={{ display: "flex", alignItems: "center", gap: 4, color: PALETTE.gold }}>🪙 {toPersianDigits(item.coins)}</span>
+                      <button onClick={() => handleDeleteEntry(item.date)} style={{ background: "none", border: "none", color: PALETTE.rose, fontSize: 13 }}>🗑️</button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+
+        <p style={{ textAlign: "center", fontSize: 11, color: PALETTE.creamDim, marginTop: 20 }}>
+          🌙 همه‌ی داده‌ها فقط روی همین گوشی ذخیره می‌شه 💾
+        </p>
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<SleepClub />);
+</script>
+</body>
+</html>
